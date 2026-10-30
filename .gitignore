@@ -1,0 +1,12 @@
+# Local editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+
+# Local Codex settings
+.codex/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
