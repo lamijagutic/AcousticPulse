@@ -1,6 +1,11 @@
 # AcousticPulse
 
-AcousticPulse is a graduate course project for **Methods and Application of Artificial Intelligence**.
+AcousticPulse is a graduate course project for **Methods and Application of Artificial Intelligence** at the Faculty of Electrical Engineering, University of Sarajevo.
+
+Authors:
+- Dženeta Milić (dmilic1@etf.unsa.ba)
+- Lamija Gutić (lgutic1@etf.unsa.ba)
+- Fatima Kaljanac (fkaljanac1@etf.unsa.ba)
 
 ## Project status
 
