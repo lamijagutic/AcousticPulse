@@ -12,6 +12,15 @@ MACHINES = ("fan", "bearing", "gearbox")
 FIELDS = ("path", "machine", "section", "domain", "split", "label", "sha256")
 
 
+def verify_recordings(root, rows):
+    """Reject files that no longer match the partition's recorded contents."""
+    for row in rows:
+        path = Path(root) / row['path']
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != row['sha256']:
+            raise ValueError(f"Recording hash mismatch: {path}")
+
+
 def manifest(root):
     root = Path(root).resolve()
     rows = []
@@ -19,7 +28,10 @@ def manifest(root):
         directory = root / machine
         if not directory.is_dir():
             raise ValueError(f"Missing machine directory: {directory}")
-        for path in sorted(directory.rglob("*.wav")):
+        paths = sorted(directory.rglob("*.wav"))
+        if not paths:
+            raise ValueError(f"No WAV recordings found for {machine}: {directory}")
+        for path in paths:
             match = PATTERN.match(path.name)
             if not match:
                 raise ValueError(f"Unexpected filename: {path}")

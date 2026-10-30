@@ -10,6 +10,7 @@ import numpy as np
 from sklearn.ensemble import IsolationForest
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from acousticpulse.protocol import verify_recordings
 
 
 def features(path):
@@ -28,6 +29,7 @@ def main():
     p.add_argument('--seed', type=int, required=True)
     args = p.parse_args()
     with args.partition.open(newline='') as f: rows = list(csv.DictReader(f))
+    verify_recordings(args.data, rows)
     args.output.mkdir(parents=True, exist_ok=True)
     scores = []
     for machine, section in sorted({(r['machine'], r['section']) for r in rows}):
