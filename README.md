@@ -18,6 +18,12 @@ python -m pip install -r requirements.txt
 
 Download and extract the fan, bearing and gearbox archives from [DCASE 2024 Task 2 development data](https://zenodo.org/records/10902294) into `data/`, so each machine directory contains `train/` and `test/` WAV files. The dataset is CC BY-NC-SA 4.0; consult the dataset record for terms and citation. Data and model artifacts are not committed.
 
+The download script fetches the three archives (about 931 MB), verifies their published MD5 checksums and extracts them into that layout, skipping machines already present:
+
+```sh
+python scripts/download_data.py data
+```
+
 Generate hashed manifests and partitions:
 
 ```sh
