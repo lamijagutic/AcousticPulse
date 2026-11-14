@@ -32,6 +32,9 @@ def main():
     verify_recordings(args.data, rows)
     args.output.mkdir(parents=True, exist_ok=True)
     scores = []
+    # Load audio and compute MFCCs once, untimed, so one-off library initialisation
+    # is not attributed to the first recording's feature_seconds.
+    features(args.data / next(r['path'] for r in rows if r['role'] != 'excluded'))
     for machine, section in sorted({(r['machine'], r['section']) for r in rows}):
         group = [r for r in rows if (r['machine'], r['section']) == (machine, section) and r['role'] != 'excluded']
         vectors = []
