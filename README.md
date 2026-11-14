@@ -8,7 +8,15 @@ The recording-level partition generator, MFCC/Isolation Forest baseline and scor
 
 ## Setup and data
 
-Use Python 3.11, create a virtual environment, then run `python -m pip install -r requirements.txt`. Download and extract the fan, bearing and gearbox archives from [DCASE 2024 Task 2 development data](https://zenodo.org/records/10902294) into `data/`, so each machine directory contains `train/` and `test/` WAV files. The dataset is CC BY-NC-SA 4.0; consult the dataset record for terms and citation. Data and model artifacts are not committed.
+Use Python 3.12 and create a virtual environment:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Download and extract the fan, bearing and gearbox archives from [DCASE 2024 Task 2 development data](https://zenodo.org/records/10902294) into `data/`, so each machine directory contains `train/` and `test/` WAV files. The dataset is CC BY-NC-SA 4.0; consult the dataset record for terms and citation. Data and model artifacts are not committed.
 
 Generate hashed manifests and partitions:
 
