@@ -10,3 +10,10 @@
 .env
 .env.*
 !.env.example
+
+# Python and experiment artifacts
+__pycache__/
+*.py[cod]
+.venv/
+data/
+results/
