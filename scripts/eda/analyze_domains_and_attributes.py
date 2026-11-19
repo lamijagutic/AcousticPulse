@@ -147,19 +147,23 @@ def plot_domain_and_attributes(meta_df: pd.DataFrame, out_dir: Path) -> None:
     axes[0].tick_params(axis="x", rotation=0)
     axes[0].legend(title="Domain | Label", fontsize=8)
 
-    # Right panel: Bearing 'loc' (d1v.2) across domain & label (if present)
+    # Right panel: Bearing 'loc' attribute across domain & label (if present)
     bearing_sub = meta_df[meta_df["subset"] == "bearing"]
-    if "d1v.2" in bearing_sub.columns and bearing_sub["d1v.2"].notna().any():
+    loc_col = next(
+        (v for p, v in find_attr_pairs(bearing_sub) if (bearing_sub[p] == "loc").any()),
+        None,
+    )
+    if loc_col is not None:
         loc_ct = (
             bearing_sub.assign(dom_lbl=lambda d: d["domain"] + " | " + d["label"])
-            .groupby(["d1v.2", "dom_lbl"])
+            .groupby([loc_col, "dom_lbl"])
             .size()
             .unstack(fill_value=0)
         )
         loc_ct.plot(kind="bar", ax=axes[1])
-        axes[1].set_title("Bearing Attribute 'loc' (d1v.2) Across Domain & Label")
+        axes[1].set_title(f"Bearing Attribute 'loc' ({loc_col}) Across Domain & Label")
         axes[1].set_ylabel("Number of Clips")
-        axes[1].set_xlabel("Location Code (d1v.2)")
+        axes[1].set_xlabel(f"Location Code ({loc_col})")
         axes[1].tick_params(axis="x", rotation=0)
         axes[1].legend(title="Domain | Label", fontsize=8)
     else:
@@ -184,17 +188,6 @@ def main() -> None:
         )
 
     meta_df = pd.read_csv(meta_path)
-
-    audit_path = out_dir / "audio_signal_audit.csv"
-    if audit_path.exists():
-        audio_df = pd.read_csv(audit_path)
-        keep_cols = [
-            c for c in ["file_name", "rms_energy", "peak_abs", "duration_sec"]
-            if c in audio_df.columns and c not in meta_df.columns
-        ]
-        if keep_cols:
-            meta_df = meta_df.merge(audio_df[["file_name"] + keep_cols], on="file_name", how="left")
-
     analyze_split_and_sections(meta_df, out_dir)
     analyze_attributes(meta_df, out_dir)
     plot_domain_and_attributes(meta_df, out_dir)

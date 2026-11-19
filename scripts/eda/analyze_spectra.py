@@ -42,13 +42,16 @@ def compute_spectral_features(
     mid_ratio = float(np.sum(stft_power[mid_mask]) / total_power)
     high_ratio = float(np.sum(stft_power[high_mask]) / total_power)
 
-    centroid = librosa.feature.spectral_centroid(S=stft_power, sr=sr)[0]
-    rolloff = librosa.feature.spectral_rolloff(S=stft_power, sr=sr, roll_percent=0.85)[0]
+    # librosa's centroid/rolloff expect a magnitude spectrogram, not power
+    stft_mag = np.sqrt(stft_power)
+    centroid = librosa.feature.spectral_centroid(S=stft_mag, sr=sr)[0]
+    rolloff = librosa.feature.spectral_rolloff(S=stft_mag, sr=sr, roll_percent=0.85)[0]
 
     mel_power = librosa.feature.melspectrogram(
         S=stft_power, sr=sr, n_mels=n_mels, fmin=0.0, fmax=sr / 2.0
     )
-    log_mel = librosa.power_to_db(mel_power + eps, ref=np.max)
+    # Fixed reference (dB re. full scale) so level differences between clips are preserved
+    log_mel = librosa.power_to_db(mel_power + eps, ref=1.0)
     mel_mean_vec = np.mean(log_mel, axis=1)
     time_std_mean = float(np.mean(np.std(log_mel, axis=1)))
 
@@ -194,7 +197,7 @@ def plot_spectral_profiles(spec_df: pd.DataFrame, out_dir: Path, n_mels: int = 6
         ax_mel.set_title(f"{sub.upper()} — Mean Log-Mel Profile")
         ax_mel.set_xlabel("Mel Bin Index (0 = low, 63 = high)")
         if col_idx == 0:
-            ax_mel.set_ylabel("Mean Log-Mel (dB)")
+            ax_mel.set_ylabel("Mean Log-Mel (dB re. full scale)")
             ax_mel.legend(fontsize=8, loc="lower left")
 
     plt.tight_layout()

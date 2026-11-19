@@ -38,6 +38,11 @@ def parse_dcase_metadata(df: pd.DataFrame) -> pd.DataFrame:
         "clip_index",
         "attr_suffix",
     ]
+    unparsed = df.loc[extracted.isna().any(axis=1), "file_name"]
+    if not unparsed.empty:
+        raise ValueError(
+            f"{len(unparsed)} file names do not match the DCASE naming pattern, e.g. {unparsed.iloc[0]}"
+        )
     return pd.concat([df, extracted], axis=1)
 
 
@@ -117,8 +122,9 @@ def audit_audio_files(meta_df: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
             })
             continue
 
-        info = sf.info(wav_path)
-        audio, _ = sf.read(wav_path, dtype="float32", always_2d=False)
+        audio, sample_rate = sf.read(wav_path, dtype="float32", always_2d=False)
+        channels = 1 if audio.ndim == 1 else audio.shape[1]
+        frames = audio.shape[0]
 
         mono = audio if audio.ndim == 1 else np.mean(audio, axis=-1)
         peak = float(np.max(np.abs(mono))) if mono.size > 0 else 0.0
@@ -134,10 +140,10 @@ def audit_audio_files(meta_df: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
             "file_name": row.file_name,
             "resolved_path": str(wav_path),
             "exists": True,
-            "sample_rate": info.samplerate,
-            "channels": info.channels,
-            "frames": info.frames,
-            "duration_sec": info.frames / info.samplerate if info.samplerate else 0.0,
+            "sample_rate": sample_rate,
+            "channels": channels,
+            "frames": frames,
+            "duration_sec": frames / sample_rate if sample_rate else 0.0,
             "peak_abs": peak,
             "rms_energy": rms,
             "zero_sample_ratio": zero_ratio,
