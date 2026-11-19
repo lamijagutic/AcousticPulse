@@ -17,3 +17,4 @@ __pycache__/
 .venv/
 data/
 results/
+/scripts/eda/eda_outputs/
