@@ -5,29 +5,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 from sklearn.metrics.pairwise import cosine_distances
-from acousticpulse.panns_knn import load_model, embedding
+from acousticpulse.panns_knn import load_model, cached_embeddings
 
 MACHINES = ("fan", "bearing", "gearbox")
-
-
-def train_embeddings(model, data_root: Path, machine: str, out_dir: Path):
-    """Embed every training clip of one machine, reusing the saved embeddings when present."""
-    cache = out_dir / f"panns_train_embeddings_{machine}.npz"
-    if cache.exists():
-        stored = np.load(cache)
-        return list(stored["names"]), stored["vectors"]
-    paths = sorted((data_root / machine / "train").glob("*.wav"))
-    if not paths:
-        raise FileNotFoundError(f"No training WAV files for {machine}: {data_root / machine / 'train'}")
-    vectors = []
-    for i, path in enumerate(paths, 1):
-        vectors.append(embedding(model, path))
-        if i % 100 == 0 or i == len(paths):
-            print(f"{machine}: embedded {i}/{len(paths)}")
-    names = [p.name for p in paths]
-    vectors = np.array(vectors)
-    np.savez(cache, names=names, vectors=vectors)
-    return names, vectors
 
 
 def nearest_source_distances(names, vectors):
@@ -48,14 +28,17 @@ def summarize(machine: str, domains, nearest) -> list[dict]:
 
 def main() -> None:
     script_dir = Path(__file__).resolve().parent
-    data_root = script_dir.parent.parent / "data"
+    repo_root = script_dir.parent.parent
+    data_root = repo_root / "data"
+    cache_dir = repo_root / "results" / "panns" / "embeddings"
     out_dir = script_dir / "eda_outputs"
     out_dir.mkdir(parents=True, exist_ok=True)
     model = load_model()
     rows = []
     fig, axes = plt.subplots(1, len(MACHINES), figsize=(15, 5))
     for ax, machine in zip(axes, MACHINES):
-        names, vectors = train_embeddings(model, data_root, machine, out_dir)
+        by_name = cached_embeddings(model, data_root, machine, "train", cache_dir)
+        names, vectors = list(by_name), np.array(list(by_name.values()))
         domains, nearest = nearest_source_distances(names, vectors)
         rows += summarize(machine, domains, nearest)
         points = PCA(n_components=2).fit_transform(vectors)
