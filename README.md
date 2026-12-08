@@ -70,3 +70,29 @@ On an Apple M5 laptop (16 GB, Python 3.12), MFCC extraction takes a median of 3.
 These results cover one lightweight comparison method only. They do not answer the study question for the DCASE autoencoder or the PANNs detector, and they are not a challenge ranking. Result files are generated locally under `results/` and are not committed.
 
 Run protocol tests with `python -m unittest discover -s tests -v`. See [the project protocol](docs/protocol.md) for remaining work, references and interpretation.
+
+## Preliminary PANNs/kNN results
+
+Each clip is represented by a frozen PANNs CNN14 (32 kHz) embedding and scored by its cosine distance to the nearest fit clip (k = 1). The network is not trained on the challenge data. It needs `Cnn14_mAP=0.431.pth` from [Zenodo record 3987831](https://zenodo.org/records/3987831) in `~/panns_data/`.
+
+```sh
+python -m acousticpulse.panns_knn data results/partitions/seed-11_target-0.csv results/panns/seed-11_target-0
+python -m acousticpulse.evaluate results/panns/seed-11_target-0/scores.csv results/panns/seed-11_target-0/metrics.csv
+python scripts/summarize_metrics.py results/panns
+```
+
+Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33 (50 normal and 50 anomalous test clips per machine and domain):
+
+| Machine | 0 target clips | 1 | 5 | 10 |
+|---|---|---|---|---|
+| bearing | 0.681 ± 0.010 | 0.681 ± 0.010 | 0.681 ± 0.010 | 0.680 ± 0.010 |
+| fan | 0.588 ± 0.003 | 0.606 ± 0.028 | 0.612 ± 0.032 | 0.677 ± 0.000 |
+| gearbox | 0.638 ± 0.010 | 0.641 ± 0.004 | 0.642 ± 0.005 | 0.649 ± 0.011 |
+
+- PANNs/kNN exceeds MFCC/Isolation Forest on bearing and fan target AUC and falls below it on gearbox.
+- Target clips help where the domain shift is largest: on fan, target AUC rises from 0.588 to 0.677 and target FPR falls from 0.61 to 0.05 as 0 to 10 target clips are added. Bearing, which shows no source/target shift in the embeddings, does not change.
+- A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none improves on this configuration across all machines. Settings and results are in [the PANNs experiment log](docs/panns_experiments.md).
+
+On a Windows laptop CPU (Python 3.12), embedding all 3600 clips takes about 35 minutes and is done once; the embeddings are cached, so each of the 12 partitions then takes under a minute. The checkpoint is 312 MB.
+
+These results cover the frozen PANNs detector only and are not a challenge ranking. With 10 target clips every seed uses the same target recordings, so fan has no spread across seeds.
