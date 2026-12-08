@@ -1,4 +1,4 @@
-"""Score held-out clips with frozen PANNs CNN14 embeddings and a kNN detector."""
+"""Score held-out clips with a kNN detector on frozen PANNs CNN14 32 kHz embeddings; 16 kHz recordings are resampled to 32 kHz."""
 import argparse
 import csv
 import json
