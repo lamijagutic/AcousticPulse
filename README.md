@@ -103,7 +103,7 @@ Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33:
 | fan | 0.551 ± 0.014 | 0.625 ± 0.087 | 0.660 ± 0.008 | 0.645 ± 0.006 |
 | gearbox | 0.704 ± 0.012 | 0.704 ± 0.003 | 0.711 ± 0.009 | 0.705 ± 0.006 |
 
-- With the domain-restricted `auc`, the autoencoder exceeds MFCC/Isolation Forest on every machine in both domains (for example, source AUC 0.60–0.67 against 0.50–0.56). With `auc_dcase` it is also higher everywhere except gearbox target, where it is slightly below MFCC (0.670–0.676 against 0.673–0.685).
+- With the domain-restricted `auc`, the autoencoder exceeds MFCC/Isolation Forest on every machine in both domains (for example, source AUC 0.60–0.67 against 0.50–0.56). With `auc_dcase` it is higher in most cells, with two exceptions: gearbox target, where it is slightly below MFCC (0.670–0.676 against 0.673–0.685), and fan source with 10 target clips (0.689 against 0.738).
 - On fan, target clips matter most. With the DCASE-definition AUC (target normal clips against anomalies from both domains), fan target AUC rises from 0.30 with 0 clips to 0.54 with 10, and target FPR falls from 0.84 to 0.23. Fan source `auc_dcase` falls from 0.79 to 0.69 over the same range, which is the source-domain cost of adapting. MFCC shows neither effect.
 - Bearing and gearbox do not change with target clips. On gearbox, the source-calibrated threshold gives target FPR 0 but target recall of only 0.08–0.10.
 
