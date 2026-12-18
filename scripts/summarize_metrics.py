@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 RUN = re.compile(r'^seed-(\d+)_target-(\d+)$')
-METRICS = ['auc', 'pauc', 'recall', 'fpr']
+METRICS = ['auc', 'auc_dcase', 'pauc', 'recall', 'fpr']
 
 
 def collect(results: Path) -> pd.DataFrame:
@@ -25,7 +25,8 @@ def collect(results: Path) -> pd.DataFrame:
 
 
 def summarize(metrics: pd.DataFrame) -> pd.DataFrame:
-    summary = metrics.groupby(['machine', 'domain', 'target'])[METRICS].agg(['mean', 'std'])
+    present = [m for m in METRICS if m in metrics.columns]  # older runs lack auc_dcase
+    summary = metrics.groupby(['machine', 'domain', 'target'])[present].agg(['mean', 'std'])
     summary.columns = [f'{metric}_{stat}' for metric, stat in summary.columns]
     seeds = metrics.groupby(['machine', 'domain', 'target'])['seed'].nunique().rename('n_seeds')
     return summary.join(seeds).reset_index()
