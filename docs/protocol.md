@@ -7,7 +7,6 @@ For each machine and section, fit using only source-normal training recordings a
 Status. All three detectors (MFCC/Isolation Forest, the dense log-mel autoencoder and the frozen [PANNs](https://github.com/qiuqiangkong/audioset_tagging_cnn) embedding/kNN detector) consume the same partitions, write the evaluator's score columns and have been run on all 12 partitions. The shared evaluator reports the domain AUC with the [DCASE evaluator](https://github.com/nttcslab/dcase2024_task2_evaluator)'s definition (`auc_dcase`) alongside the domain-restricted AUC. The command-line demonstration and the comparison figures are in the README.
 
 Remaining:
-- re-evaluate the PANNs scores with `auc_dcase`;
 - document where the autoencoder departs from the pinned [DCASE autoencoder](https://github.com/nttcslab/dcase2023_task2_baseline_ae) configuration and compare it with the published values;
 - error analysis by attribute, and memory measurement on one machine for all methods;
 - the report and poster.
