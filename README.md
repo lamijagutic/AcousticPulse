@@ -4,7 +4,15 @@ Acoustic anomaly detection under changing operating conditions for the Methods a
 
 ## Current status
 
-The verified data download, recording-level partition generator, MFCC/Isolation Forest baseline and score evaluator are implemented. The MFCC/Isolation Forest baseline has been run on all 12 partitions (seeds 11, 22 and 33 with 0, 1, 5 and 10 target clips); see [preliminary MFCC results](#preliminary-mfccisolation-forest-results). The DCASE autoencoder, PANNs detector, their experiments, verification against the DCASE evaluator, the demonstration and the final report remain to be completed.
+Implemented and run on all 12 partitions (seeds 11, 22 and 33 with 0, 1, 5 and 10 target clips):
+
+- verified data download, recording-level partition generator and a shared score evaluator;
+- MFCC/Isolation Forest baseline ([results](#mfccisolation-forest-results));
+- dense log-mel autoencoder ([results](#autoencoder-results));
+- frozen PANNs CNN14 embeddings with kNN ([results](#pannsknn-results));
+- a side-by-side comparison with figures ([comparison](#method-comparison)) and a command-line demonstration ([demo](#demonstration)).
+
+Remaining: documenting where the autoencoder departs from the pinned DCASE baseline and comparing it with the published values, error analysis, memory measurement, and the report and poster.
 
 ## Setup and data
 
@@ -49,9 +57,16 @@ for s in 11 22 33; do for t in 0 1 5 10; do
 done; done
 ```
 
-Scores increase with anomaly likelihood. The 95th percentile of source-normal calibration scores sets the threshold separately per machine, section and fitted model; decisions use `score > threshold`. The evaluator reports source, target and pooled AUC, standardised pAUC at FPR 0.1, recall and FPR. DCASE's official pAUC uses pooled domains; domain-specific pAUC here is additional analysis. These selected-subset metrics are not a challenge ranking.
+Scores increase with anomaly likelihood. The 95th percentile of source-normal calibration scores sets the threshold separately per machine, section and fitted model; decisions use `score > threshold`. The evaluator reports, for source, target and pooled test clips, two AUCs, the standardised pAUC at FPR 0.1, recall and FPR:
 
-## Preliminary MFCC/Isolation Forest results
+- `auc` compares the normal and anomalous clips of one domain only. The README tables below use it.
+- `auc_dcase` follows the official [DCASE 2024 evaluator](https://github.com/nttcslab/dcase2024_task2_evaluator): the normal clips of one domain against the anomalous clips of both domains.
+
+The two can differ a lot under domain shift. For example, with MFCC on fan, target `auc` is about 0.50 but `auc_dcase` is about 0.29, because target-normal fan clips score above source anomalies. DCASE's official pAUC uses pooled domains, so domain-specific pAUC here is additional analysis. The evaluator also prints a DCASE-style harmonic mean of source and target `auc_dcase` and pooled pAUC. These selected-subset metrics are not a challenge ranking.
+
+Compare all methods that have results with `python scripts/compare_methods.py results`; see [Method comparison](#method-comparison).
+
+## MFCC/Isolation Forest results
 
 Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33 (50 normal and 50 anomalous test clips per machine and domain):
 
@@ -71,7 +86,31 @@ These results cover one lightweight comparison method only. They do not answer t
 
 Run protocol tests with `python -m unittest discover -s tests -v`. See [the project protocol](docs/protocol.md) for remaining work, references and interpretation.
 
-## Preliminary PANNs/kNN results
+## Autoencoder results
+
+A dense autoencoder over 5 stacked 128-band log-mel frames (four 128-unit layers, 8-unit bottleneck) is trained on the fit clips. Each clip is scored by its mean squared reconstruction error. The architecture follows the [DCASE baseline](https://github.com/nttcslab/dcase2023_task2_baseline_ae), but this is a reimplementation trained for 10 epochs. Its differences from the pinned baseline configuration are not yet documented, so these results are not a baseline reproduction.
+
+```sh
+python -m scripts.autoencoder.autoencoder data results/partitions/seed-11_target-0.csv results/ae/seed-11_target-0 --seed 11 --epochs 10
+python -m acousticpulse.evaluate results/ae/seed-11_target-0/scores.csv results/ae/seed-11_target-0/metrics.csv
+python scripts/summarize_metrics.py results/ae
+```
+
+Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33:
+
+| Machine | 0 target clips | 1 | 5 | 10 |
+|---|---|---|---|---|
+| bearing | 0.645 ± 0.013 | 0.650 ± 0.011 | 0.642 ± 0.004 | 0.650 ± 0.006 |
+| fan | 0.551 ± 0.014 | 0.625 ± 0.087 | 0.660 ± 0.008 | 0.645 ± 0.006 |
+| gearbox | 0.704 ± 0.012 | 0.704 ± 0.003 | 0.711 ± 0.009 | 0.705 ± 0.006 |
+
+- With the domain-restricted `auc`, the autoencoder exceeds MFCC/Isolation Forest on every machine in both domains (for example, source AUC 0.60–0.67 against 0.50–0.56). With `auc_dcase` it is higher in most cells, with two exceptions: gearbox target, where it is slightly below MFCC (0.670–0.676 against 0.673–0.685), and fan source with 10 target clips (0.689 against 0.738).
+- On fan, target clips matter most. With the DCASE-definition AUC (target normal clips against anomalies from both domains), fan target AUC rises from 0.30 with 0 clips to 0.54 with 10, and target FPR falls from 0.84 to 0.23. Fan source `auc_dcase` falls from 0.79 to 0.69 over the same range, which is the source-domain cost of adapting. MFCC shows neither effect.
+- Bearing and gearbox do not change with target clips. On gearbox, the source-calibrated threshold gives target FPR 0 but target recall of only 0.08–0.10.
+
+On an Apple M5 laptop (16 GB, CPU only, Python 3.12), one partition (training and scoring for all three machines) takes 85–111 s once log-mel frames are cached. The frame cache is 2.7 GB.
+
+## PANNs/kNN results
 
 Each clip is represented by a frozen PANNs CNN14 (32 kHz) embedding and scored by its cosine distance to the nearest fit clip (k = 1). The network is not trained on the challenge data. It needs `Cnn14_mAP=0.431.pth` from [Zenodo record 3987831](https://zenodo.org/records/3987831) in `~/panns_data/`.
 
@@ -89,10 +128,46 @@ Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33 (50 norma
 | fan | 0.588 ± 0.003 | 0.606 ± 0.028 | 0.612 ± 0.032 | 0.677 ± 0.000 |
 | gearbox | 0.638 ± 0.010 | 0.641 ± 0.004 | 0.642 ± 0.005 | 0.649 ± 0.011 |
 
-- PANNs/kNN exceeds MFCC/Isolation Forest on bearing and fan target AUC and falls below it on gearbox.
+- PANNs/kNN exceeds MFCC/Isolation Forest on bearing and fan target AUC and falls below it on gearbox. On gearbox its source AUC is below chance (0.44–0.47; `auc_dcase` 0.48–0.52).
 - Target clips help where the domain shift is largest: on fan, target AUC rises from 0.588 to 0.677 and target FPR falls from 0.61 to 0.05 as 0 to 10 target clips are added. Bearing, which shows no source/target shift in the embeddings, does not change.
 - A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none improves on this configuration across all machines. Settings and results are in [the PANNs experiment log](docs/panns_experiments.md).
 
-On a Windows laptop CPU (Python 3.12), embedding all 3600 clips takes about 35 minutes and is done once; the embeddings are cached, so each of the 12 partitions then takes under a minute. The checkpoint is 312 MB.
+Embedding all 3600 clips is done once and cached; each partition then only runs the kNN search. On a Windows laptop CPU (Python 3.12) embedding took about 35 minutes; on the Apple M5 laptop used for the other methods (16 GB, CPU only), embedding and all 12 partitions together took 214 s. The re-run on the M5 reproduces the domain-restricted AUC table above exactly. The checkpoint is 312 MB (Zenodo MD5 `541141fa2ee191a88f24a3219fff024e`).
 
 These results cover the frozen PANNs detector only and are not a challenge ranking. With 10 target clips every seed uses the same target recordings, so fan has no spread across seeds.
+
+## Method comparison
+
+`scripts/compare_methods.py` prints every metric side by side, and `scripts/plot_results.py` draws the figures below from the same metrics files. Methods without results are skipped.
+
+```sh
+python scripts/compare_methods.py results
+python scripts/plot_results.py results docs/figures
+```
+
+![Source and target AUC (DCASE definition) against the number of target clips](docs/figures/auc_dcase_vs_target_clips.png)
+
+![Target FPR and recall at the source-calibrated threshold](docs/figures/target_fpr_recall.png)
+
+DCASE-style harmonic mean of source and target `auc_dcase` and pooled pAUC over the three machines, mean ± standard deviation over seeds ([figure](docs/figures/harmonic_mean.png)):
+
+| Method | 0 target clips | 1 | 5 | 10 |
+|---|---|---|---|---|
+| MFCC/IF | 0.512 ± 0.002 | 0.515 ± 0.001 | 0.513 ± 0.017 | 0.514 ± 0.016 |
+| Autoencoder | 0.549 ± 0.007 | 0.575 ± 0.015 | 0.599 ± 0.005 | 0.608 ± 0.003 |
+| PANNs/kNN | 0.531 ± 0.002 | 0.540 ± 0.001 | 0.555 ± 0.002 | 0.574 ± 0.002 |
+
+- With the DCASE definition, target AUC changes with target clips only on fan, and only for the autoencoder (0.30 → 0.54) and PANNs/kNN (0.33 → 0.54). MFCC/IF stays near 0.29 on fan target because target-normal fan clips score above source anomalies.
+- Both fan gains cost source AUC: 0.79 → 0.69 for the autoencoder and 0.75 → 0.65 for PANNs/kNN. Their harmonic-mean gains come from the target domain.
+- No method wins everywhere. PANNs/kNN is best on bearing target (0.67), the autoencoder and MFCC/IF on gearbox target (0.67–0.69), where PANNs/kNN is lowest (0.58–0.59). The autoencoder has the highest harmonic mean at every target count.
+- The source-calibrated threshold does not control target false alarms. Fan target FPR with 0 target clips is 0.57–0.84; with 10 clips it falls to 0.23 for the autoencoder and 0.05 for PANNs/kNN but stays at 0.57 for MFCC/IF. On gearbox, MFCC/IF and the autoencoder give target FPR 0 with recall of 0.10 or less.
+
+## Demonstration
+
+`acousticpulse.demo` scores WAV files with a fitted MFCC/Isolation Forest run and prints the score, the calibration threshold for that machine and section, and the decision. It reproduces the scores in the run's `scores.csv`.
+
+```sh
+python -m acousticpulse.demo results/mfcc/seed-11_target-10 data/fan/test/section_00_target_test_normal_000*.wav
+```
+
+The machine is read from the path (`data/<machine>/<split>/`) and the section from the filename; pass `--machine` and `--section` for files stored elsewhere. Only the MFCC run keeps its fitted models; the autoencoder and PANNs scripts write scores only.

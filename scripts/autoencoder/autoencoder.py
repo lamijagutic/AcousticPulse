@@ -206,7 +206,10 @@ def train_and_score_group(
             for _, row in calib_df.iterrows()
         ]
         threshold_95 = float(np.percentile(calib_scores, 95))
+        calib_out = calib_df.copy()
+        calib_out["anomaly_score"] = calib_scores
     else:
+        calib_out = calib_df.iloc[0:0].copy()
         threshold_95 = float("nan")
 
     # Bodovanje testnog skupa
@@ -256,7 +259,11 @@ def train_and_score_group(
             summary[f"{dom}_fpr"] = float(p_d[norm_m].mean()) if norm_m.any() else float("nan")
             summary[f"{dom}_recall"] = float(p_d[anom_m].mean()) if anom_m.any() else float("nan")
 
-    return test_df, summary
+    # Izlaz sadrži i kalibracione redove te kolonu "score", kako bi ga
+    # acousticpulse.evaluate mogao direktno koristiti (isto kao MFCC i PANNs).
+    scored = pd.concat([calib_out, test_df], ignore_index=True)
+    scored["score"] = scored["anomaly_score"]
+    return scored, summary
 
 
 def main() -> None:

@@ -1,0 +1,13 @@
+method,target,mean,std
+Autoencoder,0,0.549,0.007
+Autoencoder,1,0.575,0.015
+Autoencoder,5,0.599,0.005
+Autoencoder,10,0.608,0.003
+MFCC/IF,0,0.512,0.002
+MFCC/IF,1,0.515,0.001
+MFCC/IF,5,0.513,0.017
+MFCC/IF,10,0.514,0.016
+PANNs/kNN,0,0.531,0.002
+PANNs/kNN,1,0.54,0.001
+PANNs/kNN,5,0.555,0.002
+PANNs/kNN,10,0.574,0.002
