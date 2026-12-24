@@ -131,7 +131,7 @@ Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33 (50 norma
 
 - PANNs/kNN exceeds MFCC/Isolation Forest on bearing and fan target AUC and falls below it on gearbox. On gearbox its source AUC is below chance (0.44–0.47; `auc_dcase` 0.48–0.52).
 - Target clips help where the domain shift is largest: on fan, target AUC rises from 0.588 to 0.677 and target FPR falls from 0.61 to 0.05 as 0 to 10 target clips are added. Bearing, which shows no source/target shift in the embeddings, does not change.
-- A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none improves on this configuration across all machines. The variants are in `acousticpulse/panns_knn_*.py`; k is set with `--k`.
+- A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none has a higher target AUC on every machine at every target count. The 16 kHz network comes closest: with 10 target clips it is higher on all three machines (by 0.005 to 0.013), but with 0 to 5 clips it is lower on fan. The main configuration was fixed before testing and was not changed. Settings and results are in [the PANNs experiment log](docs/panns_experiments.md).
 
 Embedding all 3600 clips is done once and cached; each partition then only runs the kNN search. On a Windows laptop CPU (Python 3.12) embedding took about 35 minutes; on the Apple M5 laptop used for the other methods (16 GB, CPU only), embedding and all 12 partitions together took 214 s. The re-run on the M5 reproduces the domain-restricted AUC table above exactly. The checkpoint is 312 MB (Zenodo MD5 `541141fa2ee191a88f24a3219fff024e`).
 
