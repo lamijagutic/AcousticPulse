@@ -8,12 +8,12 @@ Implemented and run on all 12 partitions (seeds 11, 22 and 33 with 0, 1, 5 and 1
 
 - verified data download, recording-level partition generator and a shared score evaluator;
 - MFCC/Isolation Forest baseline ([results](#mfccisolation-forest-results));
-- dense log-mel autoencoder ([results](#autoencoder-results));
+- dense log-mel autoencoder ([results](#autoencoder-results), [comparison with the DCASE baseline](docs/autoencoder_baseline.md));
 - frozen PANNs CNN14 embeddings with kNN ([results](#pannsknn-results));
 - a side-by-side comparison with figures ([comparison](#method-comparison)) and a command-line demonstration ([demo](#demonstration));
 - error analysis by operating condition and memory, time and model size on one machine ([errors and cost](#errors-and-cost)).
 
-Remaining: documenting where the autoencoder departs from the pinned DCASE baseline and comparing it with the published values, and the report and poster.
+Remaining: the report and poster.
 
 ## Setup and data
 
@@ -89,7 +89,7 @@ Run protocol tests with `python -m unittest discover -s tests -v`. See [the proj
 
 ## Autoencoder results
 
-A dense autoencoder over 5 stacked 128-band log-mel frames (four 128-unit layers, 8-unit bottleneck) is trained on the fit clips. Each clip is scored by its mean squared reconstruction error. The architecture follows the [DCASE baseline](https://github.com/nttcslab/dcase2023_task2_baseline_ae), but this is a reimplementation trained for 10 epochs. Its differences from the pinned baseline configuration are not yet documented, so these results are not a baseline reproduction.
+A dense autoencoder over 5 stacked 128-band log-mel frames (four 128-unit layers, 8-unit bottleneck) is trained on the fit clips. Each clip is scored by its mean squared reconstruction error. The architecture follows the [DCASE baseline](https://github.com/nttcslab/dcase2023_task2_baseline_ae), but this is a reimplementation trained for 10 epochs. With 10 target clips, every AUC is within 2.2 points of the published baseline value, but several settings differ, so these results are not a baseline reproduction. See [the differences and the comparison](docs/autoencoder_baseline.md).
 
 ```sh
 python -m scripts.autoencoder.autoencoder data results/partitions/seed-11_target-0.csv results/ae/seed-11_target-0 --seed 11 --epochs 10
@@ -131,7 +131,7 @@ Target-domain AUC, mean ± standard deviation over seeds 11, 22 and 33 (50 norma
 
 - PANNs/kNN exceeds MFCC/Isolation Forest on bearing and fan target AUC and falls below it on gearbox. On gearbox its source AUC is below chance (0.44–0.47; `auc_dcase` 0.48–0.52).
 - Target clips help where the domain shift is largest: on fan, target AUC rises from 0.588 to 0.677 and target FPR falls from 0.61 to 0.05 as 0 to 10 target clips are added. Bearing, which shows no source/target shift in the embeddings, does not change.
-- A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none improves on this configuration across all machines. Settings and results are in [the PANNs experiment log](docs/panns_experiments.md).
+- A 16 kHz CNN14, k = 5, separate source/target search, embedding standardisation and frame-level scoring were also tested; none improves on this configuration across all machines. The variants are in `acousticpulse/panns_knn_*.py`; k is set with `--k`.
 
 Embedding all 3600 clips is done once and cached; each partition then only runs the kNN search. On a Windows laptop CPU (Python 3.12) embedding took about 35 minutes; on the Apple M5 laptop used for the other methods (16 GB, CPU only), embedding and all 12 partitions together took 214 s. The re-run on the M5 reproduces the domain-restricted AUC table above exactly. The checkpoint is 312 MB (Zenodo MD5 `541141fa2ee191a88f24a3219fff024e`).
 
