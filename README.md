@@ -10,9 +10,10 @@ Implemented and run on all 12 partitions (seeds 11, 22 and 33 with 0, 1, 5 and 1
 - MFCC/Isolation Forest baseline ([results](#mfccisolation-forest-results));
 - dense log-mel autoencoder ([results](#autoencoder-results));
 - frozen PANNs CNN14 embeddings with kNN ([results](#pannsknn-results));
-- a side-by-side comparison with figures ([comparison](#method-comparison)) and a command-line demonstration ([demo](#demonstration)).
+- a side-by-side comparison with figures ([comparison](#method-comparison)) and a command-line demonstration ([demo](#demonstration));
+- error analysis by operating condition and memory, time and model size on one machine ([errors and cost](#errors-and-cost)).
 
-Remaining: documenting where the autoencoder departs from the pinned DCASE baseline and comparing it with the published values, error analysis, memory measurement, and the report and poster.
+Remaining: documenting where the autoencoder departs from the pinned DCASE baseline and comparing it with the published values, and the report and poster.
 
 ## Setup and data
 
@@ -161,6 +162,24 @@ DCASE-style harmonic mean of source and target `auc_dcase` and pooled pAUC over 
 - Both fan gains cost source AUC: 0.79 → 0.69 for the autoencoder and 0.75 → 0.65 for PANNs/kNN. Their harmonic-mean gains come from the target domain.
 - No method wins everywhere. PANNs/kNN is best on bearing target (0.67), the autoencoder and MFCC/IF on gearbox target (0.67–0.69), where PANNs/kNN is lowest (0.58–0.59). The autoencoder has the highest harmonic mean at every target count.
 - The source-calibrated threshold does not control target false alarms. Fan target FPR with 0 target clips is 0.57–0.84; with 10 clips it falls to 0.23 for the autoencoder and 0.05 for PANNs/kNN but stays at 0.57 for MFCC/IF. On gearbox, MFCC/IF and the autoencoder give target FPR 0 with recall of 0.10 or less.
+
+## Errors and cost
+
+[Error analysis and computational cost](docs/error_analysis.md) breaks false alarms and missed anomalies down by operating condition. With 10 target clips:
+
+- 189 of the 300 anomalous test clips are missed by all three methods in every seed.
+- On bearing, most detected anomalies are recorded at velocity 16. On fan, most target false alarms come from condition `n_X`.
+
+| Method | Peak memory, inference | Time per clip | Model size | Peak memory, fit |
+|---|---|---|---|---|
+| MFCC/IF | 257 MB | 2.9 ms | 0.9 MB | 261 MB |
+| Autoencoder | 411 MB | 5.9 ms | 1.1 MB | 2,944 MB |
+| PANNs/kNN | 1,184 MB | 50 ms | 335 MB | 1,144 MB (cached embeddings) |
+
+```sh
+python scripts/error_analysis.py results docs/error_analysis
+python scripts/measure_cost.py data results docs/error_analysis/cost.csv
+```
 
 ## Demonstration
 
