@@ -1,0 +1,322 @@
+error,machine,domain,condition,label,path,n_methods,methods
+false alarm,bearing,source,vel_4,normal,bearing/test/section_00_source_test_normal_0014_pro_A_vel_4_loc_C.wav,2,Autoencoder; MFCC/IF
+false alarm,bearing,source,vel_12,normal,bearing/test/section_00_source_test_normal_0018_pro_A_vel_12_loc_C.wav,2,Autoencoder; PANNs/kNN
+false alarm,bearing,source,vel_12,normal,bearing/test/section_00_source_test_normal_0024_pro_A_vel_12_loc_D.wav,2,Autoencoder; MFCC/IF
+false alarm,bearing,source,vel_8,normal,bearing/test/section_00_source_test_normal_0038_pro_B_vel_8_loc_C.wav,2,Autoencoder; MFCC/IF
+false alarm,bearing,target,vel_12,normal,bearing/test/section_00_target_test_normal_0012_pro_A_vel_12_loc_F.wav,2,Autoencoder; MFCC/IF
+false alarm,bearing,target,vel_16,normal,bearing/test/section_00_target_test_normal_0037_pro_B_vel_16_loc_F.wav,2,Autoencoder; MFCC/IF
+false alarm,bearing,source,vel_12,normal,bearing/test/section_00_source_test_normal_0019_pro_A_vel_12_loc_C.wav,1,PANNs/kNN
+false alarm,bearing,source,vel_8,normal,bearing/test/section_00_source_test_normal_0032_pro_B_vel_8_loc_B.wav,1,Autoencoder
+false alarm,bearing,source,vel_16,normal,bearing/test/section_00_source_test_normal_0042_pro_B_vel_16_loc_C.wav,1,PANNs/kNN
+false alarm,bearing,source,vel_16,normal,bearing/test/section_00_source_test_normal_0043_pro_B_vel_16_loc_C.wav,1,Autoencoder
+false alarm,bearing,source,vel_16,normal,bearing/test/section_00_source_test_normal_0048_pro_B_vel_16_loc_D.wav,1,PANNs/kNN
+false alarm,bearing,target,vel_12,normal,bearing/test/section_00_target_test_normal_0024_pro_A_vel_12_loc_H.wav,1,MFCC/IF
+false alarm,bearing,target,vel_16,normal,bearing/test/section_00_target_test_normal_0030_pro_B_vel_16_loc_E.wav,1,Autoencoder
+false alarm,bearing,target,vel_8,normal,bearing/test/section_00_target_test_normal_0045_pro_B_vel_8_loc_H.wav,1,PANNs/kNN
+false alarm,bearing,target,vel_16,normal,bearing/test/section_00_target_test_normal_0050_pro_B_vel_16_loc_H.wav,1,Autoencoder
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0002_pro_A_vel_4_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0003_pro_A_vel_12_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0004_pro_A_vel_12_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0005_pro_A_vel_12_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0006_pro_A_vel_4_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0007_pro_A_vel_12_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0008_pro_A_vel_12_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0009_pro_A_vel_4_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0010_pro_A_vel_12_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0011_pro_A_vel_4_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0012_pro_A_vel_12_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0013_pro_A_vel_12_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0014_pro_A_vel_4_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0015_pro_A_vel_4_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0016_pro_A_vel_4_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0017_pro_A_vel_4_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0018_pro_A_vel_12_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0019_pro_A_vel_4_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0020_pro_A_vel_4_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0021_pro_A_vel_12_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0023_pro_A_vel_4_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0024_pro_A_vel_4_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0025_pro_A_vel_12_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0026_pro_B_vel_8_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0027_pro_B_vel_16_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0028_pro_B_vel_8_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0029_pro_B_vel_8_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0034_pro_B_vel_8_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0035_pro_B_vel_16_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0036_pro_B_vel_16_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0037_pro_B_vel_8_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0038_pro_B_vel_8_loc_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0041_pro_B_vel_8_loc_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0044_pro_B_vel_8_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0045_pro_B_vel_8_loc_C.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0048_pro_B_vel_8_loc_D.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0001_pro_A_vel_4_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0003_pro_A_vel_4_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0004_pro_A_vel_4_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0005_pro_A_vel_12_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0006_pro_A_vel_12_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0007_pro_A_vel_4_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0008_pro_A_vel_4_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0009_pro_A_vel_12_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0010_pro_A_vel_4_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0011_pro_A_vel_12_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0014_pro_A_vel_4_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0015_pro_A_vel_4_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0016_pro_A_vel_4_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0017_pro_A_vel_12_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0018_pro_A_vel_12_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0019_pro_A_vel_4_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0020_pro_A_vel_12_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0021_pro_A_vel_4_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0022_pro_A_vel_12_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0023_pro_A_vel_12_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0024_pro_A_vel_4_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_4,anomaly,bearing/test/section_00_target_test_anomaly_0025_pro_A_vel_4_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0027_pro_B_vel_16_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0030_pro_B_vel_8_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0033_pro_B_vel_8_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0034_pro_B_vel_8_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0037_pro_B_vel_8_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0038_pro_B_vel_8_loc_E.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0041_pro_B_vel_8_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0042_pro_B_vel_8_loc_F.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0046_pro_B_vel_8_loc_G.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0048_pro_B_vel_8_loc_H.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_12,anomaly,bearing/test/section_00_source_test_anomaly_0022_pro_A_vel_12_loc_C.wav,2,Autoencoder; MFCC/IF
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0047_pro_B_vel_8_loc_D.wav,2,Autoencoder; MFCC/IF
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0050_pro_B_vel_16_loc_D.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0002_pro_A_vel_12_loc_E.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0012_pro_A_vel_12_loc_H.wav,2,Autoencoder; MFCC/IF
+missed anomaly,bearing,target,vel_12,anomaly,bearing/test/section_00_target_test_anomaly_0013_pro_A_vel_12_loc_H.wav,2,Autoencoder; MFCC/IF
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0026_pro_B_vel_8_loc_E.wav,2,Autoencoder; MFCC/IF
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0028_pro_B_vel_8_loc_F.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0032_pro_B_vel_16_loc_G.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,bearing,source,vel_4,anomaly,bearing/test/section_00_source_test_anomaly_0001_pro_A_vel_4_loc_A.wav,1,PANNs/kNN
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0030_pro_B_vel_16_loc_B.wav,1,MFCC/IF
+missed anomaly,bearing,source,vel_8,anomaly,bearing/test/section_00_source_test_anomaly_0031_pro_B_vel_8_loc_C.wav,1,PANNs/kNN
+missed anomaly,bearing,source,vel_16,anomaly,bearing/test/section_00_source_test_anomaly_0043_pro_B_vel_16_loc_B.wav,1,MFCC/IF
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0029_pro_B_vel_16_loc_F.wav,1,MFCC/IF
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0035_pro_B_vel_16_loc_H.wav,1,MFCC/IF
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0036_pro_B_vel_16_loc_H.wav,1,MFCC/IF
+missed anomaly,bearing,target,vel_8,anomaly,bearing/test/section_00_target_test_anomaly_0045_pro_B_vel_8_loc_G.wav,1,PANNs/kNN
+missed anomaly,bearing,target,vel_16,anomaly,bearing/test/section_00_target_test_anomaly_0047_pro_B_vel_16_loc_G.wav,1,MFCC/IF
+false alarm,fan,source,n_A,normal,fan/test/section_00_source_test_normal_0002_n_A.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0012_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0014_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0015_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0018_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0022_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0025_n_X.wav,2,Autoencoder; MFCC/IF
+false alarm,fan,source,n_B,normal,fan/test/section_00_source_test_normal_0033_n_B.wav,1,MFCC/IF
+false alarm,fan,source,n_B,normal,fan/test/section_00_source_test_normal_0039_n_B.wav,1,Autoencoder
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0001_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0002_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0003_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0004_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0005_n_X.wav,1,Autoencoder
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0006_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0007_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0008_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0009_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0010_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0011_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0013_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0016_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0017_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0019_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0020_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0021_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0023_n_X.wav,1,MFCC/IF
+false alarm,fan,target,n_X,normal,fan/test/section_00_target_test_normal_0024_n_X.wav,1,MFCC/IF
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0002_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0005_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0006_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0007_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0010_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0011_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0012_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0013_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0014_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0016_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0017_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0018_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0019_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0021_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0022_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0023_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0024_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0025_n_A.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0029_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0031_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0032_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0035_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0036_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0037_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0038_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0039_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0040_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0041_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0043_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0044_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0045_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0046_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0047_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0048_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0049_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0050_n_B.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0033_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0037_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0041_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0043_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0044_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0047_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0050_n_Y.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0001_n_A.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0008_n_A.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0009_n_A.wav,2,Autoencoder; MFCC/IF
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0020_n_A.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0026_n_B.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0027_n_B.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0028_n_B.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0030_n_B.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0034_n_B.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,source,n_B,anomaly,fan/test/section_00_source_test_anomaly_0042_n_B.wav,2,Autoencoder; MFCC/IF
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0012_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0015_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0016_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0017_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0018_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0019_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0024_n_X.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0026_n_Y.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0030_n_Y.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0034_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0036_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0038_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0039_n_Y.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0040_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0042_n_Y.wav,2,Autoencoder; MFCC/IF
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0045_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0046_n_Y.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0048_n_Y.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0049_n_Y.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0004_n_A.wav,1,PANNs/kNN
+missed anomaly,fan,source,n_A,anomaly,fan/test/section_00_source_test_anomaly_0015_n_A.wav,1,MFCC/IF
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0003_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0011_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0013_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0014_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0020_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0022_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0023_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_X,anomaly,fan/test/section_00_target_test_anomaly_0025_n_X.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0027_n_Y.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0028_n_Y.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0029_n_Y.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0031_n_Y.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0032_n_Y.wav,1,PANNs/kNN
+missed anomaly,fan,target,n_Y,anomaly,fan/test/section_00_target_test_anomaly_0035_n_Y.wav,1,Autoencoder
+false alarm,gearbox,source,all,normal,gearbox/test/section_00_source_test_normal_0019_noAttribute.wav,2,MFCC/IF; PANNs/kNN
+false alarm,gearbox,source,all,normal,gearbox/test/section_00_source_test_normal_0001_noAttribute.wav,1,Autoencoder
+false alarm,gearbox,source,all,normal,gearbox/test/section_00_source_test_normal_0003_noAttribute.wav,1,PANNs/kNN
+false alarm,gearbox,source,all,normal,gearbox/test/section_00_source_test_normal_0022_noAttribute.wav,1,PANNs/kNN
+false alarm,gearbox,source,all,normal,gearbox/test/section_00_source_test_normal_0024_noAttribute.wav,1,PANNs/kNN
+false alarm,gearbox,target,all,normal,gearbox/test/section_00_target_test_normal_0004_noAttribute.wav,1,PANNs/kNN
+false alarm,gearbox,target,all,normal,gearbox/test/section_00_target_test_normal_0044_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0001_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0002_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0003_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0004_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0005_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0006_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0007_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0008_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0011_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0012_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0013_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0015_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0017_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0019_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0020_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0021_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0023_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0024_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0026_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0027_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0028_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0030_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0031_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0032_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0033_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0034_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0035_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0036_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0037_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0039_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0040_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0041_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0042_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0043_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0047_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0048_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0049_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0050_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0002_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0005_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0006_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0007_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0008_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0009_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0011_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0012_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0013_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0014_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0015_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0016_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0017_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0018_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0019_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0020_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0022_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0023_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0026_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0027_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0028_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0029_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0030_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0031_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0032_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0033_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0036_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0037_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0038_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0039_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0040_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0041_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0042_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0043_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0045_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0046_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0047_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0048_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0049_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0050_noAttribute.wav,3,Autoencoder; MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0014_noAttribute.wav,2,Autoencoder; MFCC/IF
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0016_noAttribute.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0025_noAttribute.wav,2,Autoencoder; MFCC/IF
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0001_noAttribute.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0004_noAttribute.wav,2,MFCC/IF; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0024_noAttribute.wav,2,Autoencoder; PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0025_noAttribute.wav,2,Autoencoder; MFCC/IF
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0044_noAttribute.wav,2,Autoencoder; MFCC/IF
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0009_noAttribute.wav,1,MFCC/IF
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0018_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0022_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0029_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0038_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0044_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0045_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,source,all,anomaly,gearbox/test/section_00_source_test_anomaly_0046_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0010_noAttribute.wav,1,PANNs/kNN
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0021_noAttribute.wav,1,MFCC/IF
+missed anomaly,gearbox,target,all,anomaly,gearbox/test/section_00_target_test_anomaly_0034_noAttribute.wav,1,PANNs/kNN

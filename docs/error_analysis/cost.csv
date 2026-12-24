@@ -1,0 +1,4 @@
+method,inference_peak_mb,inference_peak_min_mb,ms_per_clip,model_mb,fit_peak_mb,fit_seconds
+MFCC/IF,257,256,2.9,0.92,261,14.4
+Autoencoder,411,410,5.9,1.1,2944,91.2
+PANNs/kNN,1184,1183,49.7,334.81,1144,3.4
