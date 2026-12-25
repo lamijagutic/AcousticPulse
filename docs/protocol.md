@@ -1,4 +1,4 @@
-# Experiment protocol and remaining work
+# Experiment protocol
 
 Owners: Lamija — data, MFCC and evaluation; Dženeta — DCASE autoencoder; Fatima — PANNs and kNN. All members review the protocol, analysis and deliverables.
 
@@ -6,8 +6,7 @@ For each machine and section, fit using only source-normal training recordings a
 
 Status. All three detectors (MFCC/Isolation Forest, the dense log-mel autoencoder and the frozen [PANNs](https://github.com/qiuqiangkong/audioset_tagging_cnn) embedding/kNN detector) consume the same partitions, write the evaluator's score columns and have been run on all 12 partitions. The shared evaluator reports the domain AUC with the [DCASE evaluator](https://github.com/nttcslab/dcase2024_task2_evaluator)'s definition (`auc_dcase`) alongside the domain-restricted AUC. The command-line demonstration and the comparison figures are in the README; the error analysis by attribute and the cost measurement are in [error_analysis.md](error_analysis.md). The autoencoder's departures from the pinned [DCASE autoencoder](https://github.com/nttcslab/dcase2023_task2_baseline_ae) and the comparison with the published values are in [autoencoder_baseline.md](autoencoder_baseline.md).
 
-Remaining:
-- the report and poster.
+The [project poster](poster/acousticpulse_poster.pdf) is in the repository. The report is kept separately in Google Docs.
 
 The autoencoder is a reimplementation trained for 10 epochs. Do not present its results, or results from any other changed configuration, as a baseline reproduction.
 

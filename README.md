@@ -13,7 +13,7 @@ Implemented and run on all 12 partitions (seeds 11, 22 and 33 with 0, 1, 5 and 1
 - a side-by-side comparison with figures ([comparison](#method-comparison)) and a command-line demonstration ([demo](#demonstration));
 - error analysis by operating condition and memory, time and model size on one machine ([errors and cost](#errors-and-cost)).
 
-Remaining: the report and poster.
+The study is summarised on the [project poster](#poster). The full report is kept separately in Google Docs.
 
 ## Setup and data
 
@@ -85,7 +85,7 @@ On an Apple M5 laptop (16 GB, Python 3.12), MFCC extraction takes a median of 3.
 
 These results cover one lightweight comparison method only. They do not answer the study question for the DCASE autoencoder or the PANNs detector, and they are not a challenge ranking. Result files are generated locally under `results/` and are not committed.
 
-Run protocol tests with `python -m unittest discover -s tests -v`. See [the project protocol](docs/protocol.md) for remaining work, references and interpretation.
+Run protocol tests with `python -m unittest discover -s tests -v`. See [the project protocol](docs/protocol.md) for references and interpretation.
 
 ## Autoencoder results
 
@@ -190,3 +190,9 @@ python -m acousticpulse.demo results/mfcc/seed-11_target-10 data/fan/test/sectio
 ```
 
 The machine is read from the path (`data/<machine>/<split>/`) and the section from the filename; pass `--machine` and `--section` for files stored elsewhere. Only the MFCC run keeps its fitted models; the autoencoder and PANNs scripts write scores only.
+
+## Poster
+
+[Poster as PDF](docs/poster/acousticpulse_poster.pdf)
+
+[![AcousticPulse project poster](docs/poster/acousticpulse_poster.png)](docs/poster/acousticpulse_poster.pdf)
