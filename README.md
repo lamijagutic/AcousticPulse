@@ -193,4 +193,6 @@ The machine is read from the path (`data/<machine>/<split>/`) and the section fr
 
 ## Poster
 
-[![AcousticPulse project poster](docs/poster/acousticpulse_poster.png)](docs/poster/acousticpulse_poster.png)
+[Poster as PDF](docs/poster/acousticpulse_poster.pdf)
+
+[![AcousticPulse project poster](docs/poster/acousticpulse_poster.png)](docs/poster/acousticpulse_poster.pdf)
